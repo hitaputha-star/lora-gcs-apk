@@ -20,8 +20,9 @@ jobs:
         run: |
           npm install
           npx cap add android
-          sed -i 's/<application/<application android:usesCleartextTraffic="true" android:theme="@android:style\/Theme.NoTitleBar.Fullscreen"/g' android/app/src/main/AndroidManifest.xml
+          sed -i 's/<application/<application android:usesCleartextTraffic="true"/g' android/app/src/main/AndroidManifest.xml
           sed -i 's/<activity/<activity android:screenOrientation="landscape"/g' android/app/src/main/AndroidManifest.xml
+          sed -i 's/<\/style>/<item name="android:windowFullscreen">true<\/item><\/style>/g' android/app/src/main/res/values/styles.xml
           sed -i '/<manifest/a <uses-permission android:name="android.permission.BLUETOOTH" />\n<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />\n<uses-permission android:name="android.permission.BLUETOOTH_SCAN" />\n<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />\n<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n<uses-feature android:name="android.hardware.usb.host" />' android/app/src/main/AndroidManifest.xml
           sed -i 's/mavenCentral()/mavenCentral()\n        maven { url "https:\/\/jitpack.io" }/g' android/build.gradle
           npx cap sync android
