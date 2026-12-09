@@ -1,0 +1,9 @@
+{
+  "appId": "com.lora.gcsdashboard",
+  "appName": "LoRa GCS",
+  "webDir": "www",
+  "server": {
+    "cleartext": true,
+    "androidScheme": "http"
+  }
+}
